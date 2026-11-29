@@ -1,5 +1,7 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
+const shortDate = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' });
+
 @Pipe({ name: 'timeAgo', pure: false })
 export class TimeAgoPipe implements PipeTransform {
   transform(timestamp: number): string {
@@ -20,6 +22,7 @@ export class TimeAgoPipe implements PipeTransform {
     if (days < 7) {
       return `${days}d ago`;
     }
-    return new Date(timestamp).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    const date = new Date(timestamp);
+    return Number.isNaN(date.getTime()) ? 'Invalid Date' : shortDate.format(date);
   }
 }
